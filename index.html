@@ -18,6 +18,7 @@
         --color-green: #4ee1a0;
         --color-dark-grey: #242424;
         --color-grey: #d9d9d9;
+        --color-red: #ff6f5b;
         --color-border: #979797;
 
         --tracking-xl: -2.5px;
@@ -25,6 +26,10 @@
         --tracking-base: 2.29px;
         --leading-base: 26px;
         --font-sans: "Space Grotesk", sans-serif;
+      }
+
+      @utility path {
+        @apply fill-green;
       }
 
       @utility preset-xl {
@@ -65,10 +70,11 @@
       }
 
       @utility footer-rings {
-        @apply before:content-[''] before:absolute before:bg-[url(/images/pattern-rings.svg)] before:w-133 before:h-32 before:bg-contain before:bg-no-repeat before:bottom-[23%] md:before:bottom-[7%] before:-translate-y-1/2 before:-left-86 md:before:-left-91;
+        @apply before:content-[''] before:absolute before:bg-[url(/images/pattern-rings.svg)] before:w-133 before:h-32 before:bg-contain before:bg-no-repeat before:bottom-[23%] md:before:bottom-[7%] xl:before:bottom-[18%] before:-translate-y-1/2 before:-left-86 md:before:-left-91 xl:before:-left-50;
       }
     </style>
     <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
   <body class="bg-black">
     <div class="mx-auto overflow-x-hidden">
@@ -88,9 +94,10 @@
             </p>
 
             <ul class="flex justify-between md:gap-8 items-center xl:pr-7">
-              <li>
+              <li class="cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24">
                   <path
+                    class=""
                     fill="#FFF"
                     fill-rule="evenodd"
                     d="M12.304 0C5.506 0 0 5.506 0 12.304c0 5.444 3.522 10.042 8.413 11.672.615.108.845-.261.845-.584 0-.292-.015-1.261-.015-2.291-3.091.569-3.891-.754-4.137-1.446-.138-.354-.738-1.446-1.261-1.738-.43-.23-1.046-.8-.016-.815.97-.015 1.661.892 1.892 1.261 1.107 1.86 2.876 1.338 3.584 1.015.107-.8.43-1.338.784-1.646-2.738-.307-5.598-1.368-5.598-6.074 0-1.338.477-2.446 1.26-3.307-.122-.308-.553-1.569.124-3.26 0 0 1.03-.323 3.383 1.26.985-.276 2.03-.415 3.076-.415 1.046 0 2.092.139 3.076.416 2.353-1.6 3.384-1.261 3.384-1.261.676 1.691.246 2.952.123 3.26.784.861 1.26 1.953 1.26 3.307 0 4.721-2.875 5.767-5.613 6.074.446.385.83 1.123.83 2.277 0 1.645-.015 2.968-.015 3.383 0 .323.231.708.846.584a12.324 12.324 0 0 0 8.382-11.672C24.607 5.506 19.101 0 12.304 0Z"
@@ -98,7 +105,7 @@
                 </svg>
               </li>
 
-              <li>
+              <li class="cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="23">
                   <path
                     fill="#FFF"
@@ -107,7 +114,7 @@
                 </svg>
               </li>
 
-              <li>
+              <li class="cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24">
                   <path
                     fill="#FFF"
@@ -117,7 +124,7 @@
                 </svg>
               </li>
 
-              <li>
+              <li class="cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="20">
                   <path
                     fill="#FFF"
@@ -233,10 +240,14 @@
         </main>
       </section>
 
-      <section class="projects mx-auto w-11/12 text-center pb-20 md:pb-25">
-        <header class="mx-auto flex items-center justify-between mb-10">
+      <section
+        class="projects mx-auto w-11/12 text-center pb-20 md:pb-25 xl:w-[77%]"
+      >
+        <header
+          class="mx-auto flex items-center justify-between mb-10 xl:mb-20"
+        >
           <h2
-            class="text-[2.5rem] font-bold tracking-[-1.14px] text-white md:text-[4.5rem]"
+            class="text-[2.5rem] font-bold tracking-[-1.14px] text-white md:text-[4.5rem] xl:preset-xl"
           >
             Projects
           </h2>
@@ -244,21 +255,29 @@
         </header>
 
         <main
-          class="grid gap-y-12 md:grid-cols-2 md:gap-x-[1.4rem] md:gap-y-15"
+          class="grid gap-y-12 md:grid-cols-2 md:gap-x-[1.4rem] md:gap-y-15 x:gap-y-17 xl:gap-x-7"
         >
           <!-- First project -->
           <article class="flex flex-col gap-5">
-            <div class="project-img">
+            <div class="project-img group relative">
               <picture>
                 <source
                   media="(min-width:1280px )"
                   srcset="images/thumbnail-project-1-large.webp"
                 />
                 <img
+                  class="w-full"
                   src="images/thumbnail-project-1-small.webp"
                   alt="Portfolio project"
                 />
               </picture>
+
+              <div
+                class="hidden xl:group-hover:flex absolute inset-0 bg-[#000]/75 gap-15 flex-col justify-center z-20"
+              >
+                <a href="#" class="btn-contact">view project</a>
+                <a href="#" class="btn-contact">view Code</a>
+              </div>
             </div>
             <div class="project-info">
               <p class="preset-m uppercase text-left">Design portfolio</p>
@@ -268,7 +287,7 @@
               </p>
             </div>
 
-            <div class="flex gap-[30px]">
+            <div class="flex gap-[30px] xl:hidden">
               <a href="#" class="btn-contact">view project</a>
               <a href="#" class="btn-contact">view Code</a>
             </div>
@@ -276,7 +295,7 @@
 
           <!-- Second project -->
           <article class="flex flex-col gap-5">
-            <div class="project-img">
+            <div class="project-img group relative">
               <picture>
                 <source
                   media="(min-width:1280px )"
@@ -287,6 +306,12 @@
                   alt="Portfolio project"
                 />
               </picture>
+              <div
+                class="hidden xl:group-hover:flex absolute inset-0 bg-[#000]/75 gap-15 flex-col justify-center z-20"
+              >
+                <a href="#" class="btn-contact">view project</a>
+                <a href="#" class="btn-contact">view Code</a>
+              </div>
             </div>
             <div class="project-info">
               <p class="preset-m uppercase text-left">
@@ -298,7 +323,7 @@
               </p>
             </div>
 
-            <div class="flex gap-[30px]">
+            <div class="flex gap-[30px] xl:hidden">
               <a href="#" class="btn-contact">view project</a>
               <a href="#" class="btn-contact">view Code</a>
             </div>
@@ -306,7 +331,7 @@
 
           <!-- Thid project -->
           <article class="flex flex-col gap-5">
-            <div class="project-img">
+            <div class="project-img group relative">
               <picture>
                 <source
                   media="(min-width:1280px )"
@@ -317,6 +342,12 @@
                   alt="Portfolio project"
                 />
               </picture>
+              <div
+                class="hidden xl:group-hover:flex absolute inset-0 bg-[#000]/75 gap-15 flex-col justify-center z-20"
+              >
+                <a href="#" class="btn-contact">view project</a>
+                <a href="#" class="btn-contact">view Code</a>
+              </div>
             </div>
             <div class="project-info">
               <p class="preset-m uppercase text-left">TODO WEB APP</p>
@@ -327,7 +358,7 @@
               </p>
             </div>
 
-            <div class="flex gap-[30px]">
+            <div class="flex gap-[30px] xl:hidden">
               <a href="#" class="btn-contact">view project</a>
               <a href="#" class="btn-contact">view Code</a>
             </div>
@@ -335,7 +366,7 @@
 
           <!-- Fourth project -->
           <article class="flex flex-col gap-5">
-            <div class="project-img">
+            <div class="project-img group relative">
               <picture>
                 <source
                   media="(min-width:1280px )"
@@ -346,6 +377,12 @@
                   alt="Portfolio project"
                 />
               </picture>
+              <div
+                class="hidden xl:group-hover:flex absolute inset-0 bg-[#000]/75 gap-15 flex-col justify-center z-20"
+              >
+                <a href="#" class="btn-contact">view project</a>
+                <a href="#" class="btn-contact">view Code</a>
+              </div>
             </div>
             <div class="project-info">
               <p class="preset-m uppercase text-left">ENTERTAINMENT WEB APP</p>
@@ -356,7 +393,7 @@
               </p>
             </div>
 
-            <div class="flex gap-[30px]">
+            <div class="flex gap-[30px] xl:hidden">
               <a href="#" class="btn-contact">view project</a>
               <a href="#" class="btn-contact">view Code</a>
             </div>
@@ -364,7 +401,7 @@
 
           <!-- Fifth project -->
           <article class="flex flex-col gap-5">
-            <div class="project-img">
+            <div class="project-img group relative">
               <picture>
                 <source
                   media="(min-width:1280px )"
@@ -375,6 +412,12 @@
                   alt="Portfolio project"
                 />
               </picture>
+              <div
+                class="hidden xl:group-hover:flex absolute inset-0 bg-[#000]/75 gap-15 flex-col justify-center z-20"
+              >
+                <a href="#" class="btn-contact">view project</a>
+                <a href="#" class="btn-contact">view Code</a>
+              </div>
             </div>
             <div class="project-info">
               <p class="preset-m uppercase text-left">MEMORY GAME</p>
@@ -385,7 +428,7 @@
               </p>
             </div>
 
-            <div class="flex gap-[30px]">
+            <div class="flex gap-[30px] xl:hidden">
               <a href="#" class="btn-contact">view project</a>
               <a href="#" class="btn-contact">view Code</a>
             </div>
@@ -393,7 +436,7 @@
 
           <!-- Sixth project -->
           <article class="flex flex-col gap-5">
-            <div class="project-img">
+            <div class="project-img group relative">
               <picture>
                 <source
                   media="(min-width:1280px )"
@@ -404,6 +447,12 @@
                   alt="Portfolio project"
                 />
               </picture>
+              <div
+                class="hidden xl:group-hover:flex absolute inset-0 bg-[#000]/75 gap-15 flex-col justify-center z-20"
+              >
+                <a href="#" class="btn-contact">view project</a>
+                <a href="#" class="btn-contact">view Code</a>
+              </div>
             </div>
             <div class="project-info">
               <p class="preset-m uppercase text-left">ART GALLERY SHOWCASE</p>
@@ -414,7 +463,7 @@
               </p>
             </div>
 
-            <div class="flex gap-[30px]">
+            <div class="flex gap-[30px] xl:hidden">
               <a href="#" class="btn-contact">view project</a>
               <a href="#" class="btn-contact">view Code</a>
             </div>
@@ -423,55 +472,92 @@
       </section>
 
       <footer class="relative py-15 bg-dark-grey footer-rings md:pb-4">
-        <div class="mx-auto w-11/12 md:grid">
-          <div
-            class="footer-contact flex flex-col gap-5 text-center mb-13 md:w-111 md:mx-auto md:mb-12"
-          >
-            <p
-              class="font-bold text-[40px] tracking-[-1.14px] text-white md:text-7xl md:mb-5"
+        <div class="mx-auto w-11/12 md:grid xl:w-[77%]">
+          <div class="xl:flex xl:justify-between xl:mb-23">
+            <div
+              class="footer-contact flex flex-col gap-5 text-center mb-13 md:w-111 md:mx-auto md:mb-12 xl:m-0 xl:text-left xl:gap-9"
             >
-              Contact
-            </p>
-            <p
-              class="font-medium font-base leading-[26px] text-grey md:text-[18px] md:leading-[28px]"
+              <p
+                class="font-bold text-[40px] tracking-[-1.14px] text-white md:text-7xl md:mb-5 xl:m-0"
+              >
+                Contact
+              </p>
+              <p
+                class="font-medium font-base leading-[26px] text-grey md:text-[18px] md:leading-[28px]"
+              >
+                I would love to hear about your project and how I could help.
+                Please fill in the form, and I’ll get back to you as soon as
+                possible.
+              </p>
+            </div>
+
+            <form
+              action="#"
+              class="flex flex-col gap-8 mb-22 md:w-111 md:mx-auto md:mb-23 xl:m-0"
             >
-              I would love to hear about your project and how I could help.
-              Please fill in the form, and I’ll get back to you as soon as
-              possible.
-            </p>
+              <div class="relative">
+                <input
+                  class="peer w-full pb-4 pl-6 font-medium font-base leading-[26px] tracking-[-0.22px] placeholder:text-white/50 text-white"
+                  type="text"
+                  name="name"
+                  id="name"
+                  pattern="^[a-zA-Z\s]*$"
+                  placeholder="NAME"
+                />
+                <hr class="border-none h-px bg-grey peer-invalid:bg-red" />
+
+                <div
+                  class="hidden absolute top-0 right-0 h-6 w-6 border rounded-full border-red text-red peer-invalid:flex justify-center items-center"
+                >
+                  !
+                </div>
+                <p
+                  class="invisible peer-invalid:visible text-right mt-1 text-red font-medium text-3 leading-[133%] tracking-[-0.17px]"
+                >
+                  Sorry, invalid format here
+                </p>
+              </div>
+
+              <div class="relative">
+                <input
+                  class="peer w-full pb-4 pl-6 font-medium font-base leading-[26px] tracking-[-0.22px] placeholder:text-white/50 text-white"
+                  type="text"
+                  name="email"
+                  id="email"
+                  pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,4}$"
+                  placeholder="EMAIL"
+                />
+
+                <hr class="border-none h-px bg-grey peer-invalid:bg-red" />
+
+                <div
+                  class="hidden absolute top-0 right-0 h-6 w-6 border rounded-full border-red text-red peer-invalid:flex justify-center items-center"
+                >
+                  !
+                </div>
+                <p
+                  class="invisible peer-invalid:visible text-right mt-1 text-red font-medium text-3 leading-[133%] tracking-[-0.17px]"
+                >
+                  Sorry, invalid format here
+                </p>
+              </div>
+
+              <textarea
+                class="resize-none border-b border-grey pb-4 pl-6 h-27 font-medium font-base leading-[26px] tracking-[-0.22px] placeholder:text-white/50 text-white"
+                name="message"
+                id="message"
+                placeholder="MESSAGE"
+              ></textarea>
+
+              <button type="submit" class="btn-contact ml-auto">
+                SEND MESSAGE
+              </button>
+            </form>
           </div>
 
-          <form
-            action="#"
-            class="flex flex-col gap-8 mb-22 md:w-111 md:mx-auto md:mb-23"
-          >
-            <input
-              class="border-b border-grey pb-4 pl-6 font-medium font-base leading-[26px] tracking-[-0.22px] placeholder:text-white/50 text-white"
-              type="text"
-              name="name"
-              id="name"
-              placeholder="NAME"
-            />
-            <input
-              class="border-b border-grey pb-4 pl-6 font-medium font-base leading-[26px] tracking-[-0.22px] placeholder:text-white/50 text-white"
-              type="text"
-              name="email"
-              id="email"
-              placeholder="EMAIL"
-            />
-            <textarea
-              class="border-b border-grey pb-4 pl-6 h-27 font-medium font-base leading-[26px] tracking-[-0.22px] placeholder:text-white/50 text-white"
-              name="message"
-              id="message"
-              placeholder="MESSAGE"
-            ></textarea>
-
-            <button type="submit" class="btn-contact ml-auto">
-              SEND MESSAGE
-            </button>
-          </form>
-
-          <hr class="border-none h-px bg-white mb-10 md:mb-[3.375rem]" />
+          <hr
+            class="border-none h-px bg-white mb-10 md:mb-[3.375rem] xl:mb-12"
+          />
 
           <nav
             class="w-[46.4%] mx-auto flex flex-col gap-5 md:w-full md:flex-row md:justify-between"
@@ -483,7 +569,7 @@
             </p>
 
             <ul class="flex justify-between md:gap-8">
-              <li>
+              <li class="cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24">
                   <path
                     fill="#FFF"
@@ -493,7 +579,7 @@
                 </svg>
               </li>
 
-              <li>
+              <li class="cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="23">
                   <path
                     fill="#FFF"
@@ -502,7 +588,7 @@
                 </svg>
               </li>
 
-              <li>
+              <li class="cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24">
                   <path
                     fill="#FFF"
@@ -512,7 +598,7 @@
                 </svg>
               </li>
 
-              <li>
+              <li class="cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="20">
                   <path
                     fill="#FFF"
